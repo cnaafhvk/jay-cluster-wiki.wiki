@@ -31,8 +31,10 @@ supervisorctl start recognize_captcha
 supervisorctl start recognize_captcha_joma
 ```
 - downloader_cluster（分布式下载器）
+  - 执行以下命令，某些树莓派有可能失败，原因一般都是nas没有挂成功，可以登陆相关树莓派然后挂载nas后重复以下步骤。
 ```
-exec-cmd ssh --host-file /home/longen/projects/exec_cmd restart_convert
+exec-cmd ssh --host-file /home/longen/projects/exec_cmd start_supervisor # 启动所有树莓派上的supervisor
+exec-cmd ssh --host-file /home/longen/projects/exec_cmd restart_convert # 重启 download_cluster
 ```
 - statistics（任务统计系统） uwsgi 启动方式
 ```
